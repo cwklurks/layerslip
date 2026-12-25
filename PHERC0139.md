@@ -2,7 +2,7 @@
 
 [Back to the README](README.md)
 
-**Contents:** [Which windings are off](#which-windings-are-off) · [A sheet that no released surface follows here](#a-sheet-that-no-released-surface-follows-here) · [It carries letter-like marks](#it-carries-letter-like-marks) · [All ten corrected windings](#all-ten-corrected-windings) · [How far this can be trusted](#how-far-this-can-be-trusted) · [Where it does not help](#where-it-does-not-help)
+**Contents:** [Which windings are off](#which-windings-are-off) · [The sheet that the released windings leave out](#the-sheet-that-the-released-windings-leave-out) · [It carries letter-like marks](#it-carries-letter-like-marks) · [All ten corrected windings](#all-ten-corrected-windings) · [How far this can be trusted](#how-far-this-can-be-trusted) · [Where it does not help](#where-it-does-not-help)
 
 ## Which windings are off
 
@@ -14,6 +14,8 @@ The Vesuvius Challenge has published 37 windings of PHerc0139. Winding 42 should
 - Between windings 46 and 47 a sheet is left out over 70% of the area.
 - Windings 41 to 44 change sheet at two long upright cracks.
 - The newer versions of these windings (`-t2`, 16 November 2026) give the same shares to within about one point.
+
+**This had been reported before us.** nerln reported in August that 45 and 46 are nearly the same surface and that a sheet seems to be left out before 47 ([#1547](https://github.com/ScrollPrize/villa/issues/1547)). damsolanke added 41 and 42 there in October. EconLearn ([#3060](https://github.com/ScrollPrize/villa/issues/3060)) and mrluker ([#3076](https://github.com/ScrollPrize/villa/issues/3076)) measured it again in December, and ElaiWK, milkem223 and daskaersan found and checked places where 45 and 46 cross from one sheet to another.
 
 Every winding was then repaired separately. The tool never sees two of them at once. Ten of them, 40 to 49, are in the corrected set. The lower row of the picture is the count when the ten replace the released ones and their neighbours 39 and 50 stay as released.
 
@@ -36,9 +38,11 @@ And this is the count for all 36 pairs, with the other windings repaired as well
 
 ![Share of the area where the next winding lies on the next sheet, for all pairs](pictures/all_pairs.png)
 
-## A sheet that no released surface follows here
+## The sheet that the released windings leave out
 
-26.8 cm² of the repaired winding 46 and 6.1 cm² of winding 41 lie more than 6 voxels (56 µm) from every surface published for this scan. This was measured to the faces of all 37 windings and the title piece, each in its standard, its `-t2` and its full-resolution version. It is a distance between surfaces, not proof of new text: where two of them come close, or at a fold, a released winding may partly show the same papyrus.
+This sheet is not our find. Others had traced it before we published: andreaenea0, PokeOasisMMO, samvsnvsn and AndreasHad04. The [README](README.md#the-sheet-between-46-and-47) links to their work. We have not compared our surface with theirs.
+
+26.8 cm² of the repaired winding 46 and 6.1 cm² of winding 41 lie more than 6 voxels (56 µm) from every surface the Vesuvius Challenge has released for this scan. This was measured to the faces of all 37 windings and the title piece, each in its standard, its `-t2` and its full-resolution version. It is a distance between surfaces, not proof of new text: where two of them come close, or at a fold, a released winding may partly show the same papyrus.
 
 ![A slice of the scan with the released windings 45, 46 and 47, and with the corrected 46](pictures/sheet46_slice.jpg)
 
@@ -55,7 +59,7 @@ Across this area we find little overall match with the ink published for the win
 | repaired winding 46, 9.4 µm scan, against the published ink of | 45 | 46 | 47 |
 |---|---:|---:|---:|
 | where it lies within 3 voxels of that winding | .45 | .49 | .51 |
-| where it lies more than 6 voxels from all published surfaces | .00 | .00 | .01 |
+| where it lies more than 6 voxels from all released surfaces | .00 | .00 | .01 |
 
 At 6 to 10 voxels it is still .05 to .07. In a few small patches the marks also resemble those read on winding 47. At two of the strongest ones the released winding 47 comes close to the layer being read, and at one of them the repaired surface sits in a gap. We cannot tell which sheet carries those marks.
 

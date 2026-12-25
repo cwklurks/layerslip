@@ -6,7 +6,7 @@ A traced surface can slide from its own papyrus sheet onto the next one. Everyth
 
 ![Slice of the scan. As released, windings 45 and 46 lie on one sheet and the next sheet has no surface. Corrected, winding 46 follows that sheet.](pictures/sheet46_slice.jpg)
 
-*PHerc0139, a slice of the scan 2.6 mm wide. As released, the sheet between windings 46 and 47 has no surface. The corrected winding 46 follows it.*
+*PHerc0139, a slice of the scan 2.6 mm wide. In the 37 released windings, the sheet between 46 and 47 has no surface. The corrected winding 46 follows it. ([Others had found and traced this sheet before us](#the-sheet-between-46-and-47).)*
 
 I built this because I'd seen discourse on Twitter about it, and I felt that through experimentation, I had a chance at preserving history.
 
@@ -21,7 +21,7 @@ I built this because I'd seen discourse on Twitter about it, and I felt that thr
 | **The writing.** How well the lines match across 63 repaired edges | .31 | **.48** |
 | **24 test traces.** Ink a public reader finds (average precision) | .402 | **.426** |
 
-- **A sheet that no released surface follows here.** 26.8 cm² of the corrected winding 46 lie more than 56 µm from every surface published for this scan. Without every cell that has even one corner with nothing bright within 56 µm in the scan, it is still 25.0 cm². Two separate scans show the same rows of letter-like marks there.
+- **It reaches the sheet that the released windings leave out.** [Others had found and traced this sheet before us](#the-sheet-between-46-and-47). 26.8 cm² of the corrected winding 46 lie more than 56 µm from all 37 released windings. Without every cell that has even one corner with nothing bright within 56 µm in the scan, it is still 25.0 cm². Two separate scans show the same rows of letter-like marks there.
 - **Tested on 298 traced surfaces from 26 scans,** with published reference surfaces as the answer. On average all four test sets get better. 236 of the surfaces get better, 52 worse, and 10 stay the same.
 - **A test set for repair tools:** [20 real tracing errors](testset/README.md) with their answers and an offline scorer.
 - **To use it:** one command, a normal computer, standard tifxyz files in and out. The [ten corrected windings](https://huggingface.co/datasets/connaaa/PHerc0139-windings-40-49-layerslip) can be downloaded, each with an ink page.
@@ -100,6 +100,10 @@ The other tool ran at its default settings on the same ten windings, without the
 
 </details>
 
+**These three pairs had been reported before us.** nerln reported in August that 45 and 46 are nearly the same surface and that a sheet seems to be left out before 47 ([#1547](https://github.com/ScrollPrize/villa/issues/1547)). damsolanke added 41 and 42 there in October. EconLearn ([#3060](https://github.com/ScrollPrize/villa/issues/3060)) and mrluker ([#3076](https://github.com/ScrollPrize/villa/issues/3076)) measured it again in December, and ElaiWK, milkem223 and daskaersan found and checked places where 45 and 46 cross from one sheet to another.
+
+If you work on this scroll, also look at [AndreasHad04's unrolling](https://github.com/AndreasHad04/pherc139-unrolled) of December 23. It covers the whole scroll with 108 turns, ours only ten windings. We have not compared the two.
+
 Every winding was repaired on its own. Eight used the default start. For 41 and 46 we chose the start after seeing the count, because most of their released surface lies on the sheet of a neighbour.
 
 ![One place on winding 43 as released, after the other tool and after this repair, along the surface and in the slice of the scan](pictures/compare43.jpg)
@@ -130,7 +134,9 @@ The stretches were picked because they looked wrong, so this is no error rate. T
 
 </details>
 
-### The uncovered sheet
+### The sheet between 46 and 47
+
+This sheet is not our find. When we published this page, others had already traced it: andreaenea0 ([Scroll Layers](https://github.com/andreaenea0/scroll-layers)), PokeOasisMMO (Interleaf, in [#3076](https://github.com/ScrollPrize/villa/issues/3076)), samvsnvsn ([skipped-sheets](https://github.com/samvsnvsn/skipped-sheets)), who also read it in both scans, and AndreasHad04 ([the whole scroll](https://github.com/AndreasHad04/pherc139-unrolled)). We only learned of their work afterwards. What we add is that the repair moves the released winding 46 onto this sheet once it is given one start point there. We have not compared our surface with theirs.
 
 The reader finds the same marks in the 9.4 µm and in the 2.4 µm scan (correlation .85, and never above .30 with one page shifted). They do not match the ink published for the windings on either side:
 
@@ -210,9 +216,19 @@ In crushed areas the rules against folds and contacts can hold a part back. `--c
 - [vesuvius-sheet-reseat](https://github.com/hayasheesh/vesuvius-sheet-reseat) (hayasheesh, published on 22 December 2026) also moves a patch back to the sheet it started on. It reads the winding offset from the trained winding-surface model v3 and needs a graphics card. On its own test, 318 patches from five scrolls, the share on the wrong sheet falls from 25% to 37% before to 2% to 5% after. That is a larger gain than ours, on a different test. We have not run the two side by side. If you have the model and a graphics card, try it first on short patches. This tool needs neither, and it has been used on whole released windings.
 - [sheet-ridge-audit](https://github.com/landonking0808/sheet-ridge-audit) (landonking0808) finds suspected switches from the phase of the Lasagna field along the normal and ranks them for a person to check. The idea behind steps 1 to 3 is the same. We arrived at it separately. What we add is the movement back, and a test on real tracing errors.
 
+Several more tools for this problem came out in the same days as ours. We have not run any of them against it:
+
+- [skipped-sheets](https://github.com/samvsnvsn/skipped-sheets) (samvsnvsn, December 23) finds and traces a sheet that two neighbouring surfaces leave out. Ours only moves surfaces that exist.
+- [FoldRepair](https://github.com/AAstroA/Vesuvius-Challenge) (AAstroA, December 24) follows one sheet through a crossing from one trusted point and writes a new patch.
+- [tifxyz-retrace](https://github.com/iamwangxi/tifxyz-retrace) (iamwangxi, December 25) splits one mixed trace into two candidate surfaces.
+- [SheetSnap](https://github.com/Ranashubham19/vesuvius-sheetsnap) (Ranashubham19, December 25) and [REFINA](https://github.com/abrahambohorquez/refina) (abrahambohorquez, December 19) move a surface onto the nearest sheet under a limit on how much neighbours may differ.
+- [sheetlock](https://github.com/Lishishui/sheetlock) (Lishishui, December 25) fits several neighbouring sheets at once so that they cannot cross.
+- [follow-the-layers](https://github.com/ChristopherBartak/follow-the-layers) (ChristopherBartak, December 25) traces from guide points that a person sets.
+
 <details>
 <summary>More tools that find switches, number windings or check the geometry</summary>
 
+- `locate.py` in [AndreasHad04's unrolling](https://github.com/AndreasHad04/pherc139-unrolled) gives the turn number of every node of a PHerc0139 surface, so it shows where a surface changes sheet.
 - [OneSheet](https://github.com/praysimanjuntak/onesheet) (praysimanjuntak) finds sheet switches in PHercParis4 and PHerc0139 traces and cuts the traces there. It does not move them.
 - [labelscope](https://github.com/rodriguescarson/labelscope) (rodriguescarson) finds the dark seam between two wraps in 2.4 µm scans.
 - [tf-kelly/scrolls](https://github.com/tf-kelly/scrolls) assigns winding numbers to whole patches and lists joins that disagree.
@@ -223,6 +239,7 @@ In crushed areas the rules against folds and contacts can hold a part back. `--c
 ## Credits
 
 - Surface prediction m7: Vesuvius Challenge, Apache-2.0 (`scrollprize/surface_m7_nnunet`). Predictions, scans and published segments: Vesuvius Challenge open data, CC BY-NC 4.0.
+- Earlier reports on the windings of PHerc0139: nerln, damsolanke, EconLearn, mrluker, ElaiWK, milkem223 and daskaersan, in the [villa issues](https://github.com/ScrollPrize/villa/issues/3076).
 - Reference surfaces: published segments of the Vesuvius Challenge, and for scroll 0343 [Erwin Nieuwlaar's spiral fit](https://github.com/Nieuwlaar/pherc343-first-letters).
 - Reference patches: [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k), MIT.
 - Official tracer used for the test surfaces: `ScrollPrize/villa`, MIT.
