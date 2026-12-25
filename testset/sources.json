@@ -1,0 +1,236 @@
+{
+  "sources": {
+    "211": {
+      "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/segments/20261028201525-crop1711-lines123-v9/mesh/20261028201525-on-20250821151803-9.362um.tifxyz/",
+      "sha256": {
+        "x.tif": "f0e5b5ddffa853112e730f43b02693cff69f7abbef12b16068786735fd774a6d",
+        "y.tif": "258708247c94bec01c4563e66e14f9689421e6ce1ee51f6d50c566267a188d4e",
+        "z.tif": "f8dc5b4c3a7e54bc27945d002bc3f7a617ee6be76ff960bde1653da2550b42ca",
+        "meta.json": "226a79efac5de59e45f21eba9488d70d98ca58881c05a6e64a6f7a104468ac20"
+      },
+      "step": 20.039612552462756
+    },
+    "343": {
+      "url": "https://github.com/Nieuwlaar/pherc343-first-letters/tree/e8370f1f88a211166056df62ea6fcfffe4a1063e/outputs/concat_w047-w048_R5B2_z9500-11000.tifxyz",
+      "sha256": {
+        "x.tif": "8f31c8d7bc79ef79a39677274f0f80cbcc4066b5c92b8aa47e8b938b1f9d1fc4",
+        "y.tif": "7d4161972cb7e90a0d6d8203040c2e515ce6fb29c172091b21facace315545fc",
+        "z.tif": "04feacf27806f6653d85bb10b53068f0c37cecea209dc739a3b8b3b5c4363c65",
+        "meta.json": "76dce1781a09108632d15711bc75f43ad963aeddf22b1426954b160638f87e7e"
+      },
+      "step": 19.754567433011747
+    },
+    "841w00": {
+      "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/mesh/20260220213127-on-20250821151531-9.366um.tifxyz/",
+      "sha256": {
+        "x.tif": "e9ecdbe1481d9d50303cefe51d83e65dfa129f32e9921a4d28adc5b689326b9e",
+        "y.tif": "ba2567e70adfa7a12b72448aa3b39f176a4156896085b429938e491507eff97f",
+        "z.tif": "14a84cadd3a2216b0a32b3d3cc3852877f17a73c3564041779b95d5496c50762",
+        "meta.json": "cd1cb9722578a2fa2af59e3e32b0fdf1a6a9dc154d2169211e5884f9a2a43e5a"
+      },
+      "step": 19.88085959685857
+    },
+    "1447w058": {
+      "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1447/segments/20260928183143-w058/mesh/20260928183143-on-20250521151220-8.64um.tifxyz/",
+      "sha256": {
+        "x.tif": "7dd6ffcf44553294a85a80db319b22dfdd53d1dcaf8f2eba3501c999ef4f5c3c",
+        "y.tif": "063128a1e298009a7223677ce309fb5c5350baf2264e350a88aad653c1686358",
+        "z.tif": "be23d7c00a23cd47ca1b88a91b4283e34e875a75c31c0cd963a38b665470dc1d",
+        "meta.json": "7354b092ed7add4459b95f64c1c79123226a5599fcf4fbeb73b0348b078f2a2a"
+      },
+      "step": 20.11712464109307
+    },
+    "841ag144": {
+      "url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220214732-auto_grown_20260220144552896/mesh/20260220214732-on-20250821151531-9.366um.tifxyz/",
+      "sha256": {
+        "x.tif": "6da341cd503cc3ceaf96f6f559d7e3c7bc2ef23ddafce6fd60551fb9d070b942",
+        "y.tif": "44006942ed2c9529369a861c34ce2343be62d2743329ccee702a1b6db4e79d8b",
+        "z.tif": "35bcd9970826808800fefe0a62db0e49f0fa4a6f04a1272ca74ef3eae845dfee",
+        "meta.json": "30d5863f2dac76c52ea32141f69dd4303e92324dd3de3d86c7588d9612e44e68"
+      },
+      "step": 19.868027266164404
+    }
+  },
+  "windows": {
+    "T211p16_06": {
+      "center_ij": [
+        67,
+        160
+      ],
+      "half_width_nodes": 78,
+      "canvas_px": 3127,
+      "count": 129903
+    },
+    "T343p16_00": {
+      "center_ij": [
+        100,
+        99
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3122,
+      "count": 142464
+    },
+    "T841w00p16_02": {
+      "center_ij": [
+        98,
+        125
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3142,
+      "count": 271382
+    },
+    "T1447w058p16_02": {
+      "center_ij": [
+        110,
+        130
+      ],
+      "half_width_nodes": 78,
+      "canvas_px": 3139,
+      "count": 273739
+    },
+    "T841ag144p16_03": {
+      "center_ij": [
+        150,
+        104
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3140,
+      "count": 248570
+    },
+    "T211p17_00": {
+      "center_ij": [
+        67,
+        168
+      ],
+      "half_width_nodes": 78,
+      "canvas_px": 3127,
+      "count": 130327
+    },
+    "T343p17_05": {
+      "center_ij": [
+        105,
+        70
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3122,
+      "count": 123362
+    },
+    "T841w00p17_05": {
+      "center_ij": [
+        107,
+        136
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3142,
+      "count": 267444
+    },
+    "T1447w058p17_00": {
+      "center_ij": [
+        123,
+        107
+      ],
+      "half_width_nodes": 78,
+      "canvas_px": 3139,
+      "count": 274576
+    },
+    "T841ag144p17_06": {
+      "center_ij": [
+        98,
+        150
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3140,
+      "count": 248084
+    },
+    "T211p18_00": {
+      "center_ij": [
+        58,
+        228
+      ],
+      "half_width_nodes": 78,
+      "canvas_px": 3127,
+      "count": 123320
+    },
+    "T343p18_00": {
+      "center_ij": [
+        43,
+        150
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3122,
+      "count": 145307
+    },
+    "T841w00p18_04": {
+      "center_ij": [
+        85,
+        100
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3142,
+      "count": 253468
+    },
+    "T1447w058p18_05": {
+      "center_ij": [
+        125,
+        175
+      ],
+      "half_width_nodes": 78,
+      "canvas_px": 3139,
+      "count": 274576
+    },
+    "T841ag144p18_03": {
+      "center_ij": [
+        132,
+        141
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3140,
+      "count": 260363
+    },
+    "T211p19_02": {
+      "center_ij": [
+        77,
+        201
+      ],
+      "half_width_nodes": 78,
+      "canvas_px": 3127,
+      "count": 130331
+    },
+    "T343p19_00": {
+      "center_ij": [
+        54,
+        252
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3122,
+      "count": 126439
+    },
+    "T841w00p19_02": {
+      "center_ij": [
+        130,
+        118
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3142,
+      "count": 246861
+    },
+    "T1447w058p19_02": {
+      "center_ij": [
+        144,
+        107
+      ],
+      "half_width_nodes": 78,
+      "canvas_px": 3139,
+      "count": 260216
+    },
+    "T841ag144p19_03": {
+      "center_ij": [
+        98,
+        114
+      ],
+      "half_width_nodes": 79,
+      "canvas_px": 3140,
+      "count": 252999
+    }
+  }
+}
