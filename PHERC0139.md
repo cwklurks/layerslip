@@ -40,7 +40,7 @@ And this is the count for all 36 pairs, with the other windings repaired as well
 
 ## The sheet that the released windings leave out
 
-This sheet is not our find. Others had traced it before we published: andreaenea0, PokeOasisMMO, samvsnvsn and AndreasHad04. The [README](README.md#the-sheet-between-46-and-47) links to their work. We have not compared our surface with theirs.
+This sheet is not our find. Others had traced it before we published: andreaenea0, PokeOasisMMO, samvsnvsn and AndreasHad04. The [README](README.md#the-sheet-between-46-and-47) links to their work. AndreasHad04 places it at the end of turn 43 and the start of turn 44, and the corrected winding 46 [lies on those two turns](#a-separate-unrolling). We have not compared it with the other three.
 
 26.8 cm² of the repaired winding 46 and 6.1 cm² of winding 41 lie more than 6 voxels (56 µm) from every surface the Vesuvius Challenge has released for this scan. This was measured to the faces of all 37 windings and the title piece, each in its standard, its `-t2` and its full-resolution version. It is a distance between surfaces, not proof of new text: where two of them come close, or at a fold, a released winding may partly show the same papyrus.
 
@@ -95,7 +95,41 @@ They were read by the same reader in the 2.4 µm scan. The full pages are in `in
 
 ## How far this can be trusted
 
-The count uses the same surface prediction as the repair, so it cannot prove the repair right. These checks do not use it: the distance between windings, the writing, the slices of the scan, and the count of layers in the scan. The last two parts, on open space and on windings 40 and 41, show what is still wrong.
+The count uses the same surface prediction as the repair, so it cannot prove the repair right. These checks do not use it: a separate unrolling, the distance between windings, the writing, the slices of the scan, and the count of layers in the scan. The last two parts, on open space and on windings 40 and 41, show what is still wrong.
+
+### A separate unrolling
+
+[AndreasHad04's unrolling](https://github.com/AndreasHad04/pherc139-unrolled) gives every sheet of the scroll a turn number. It was made without the released windings, from the winding-surface model v3, while our repair reads the prediction m7. `check_turns.py` looks up the turn at every node, about 18 voxels apart. As its author advises, a node counts when a turn lies within 45 µm and the next one at least twice as far.
+
+![Ten windings coloured by sheet, as released and corrected](pictures/sheets_0139.png)
+
+Sheets from one winding to the next, by those numbers:
+
+| | 39→40 | 40→41 | 41→42 | 42→43 | 43→44 | 44→45 | 45→46 | 46→47 | 47→48 | 48→49 | 49→50 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| as released, next sheet | .82 | .66 | **.17** | .82 | .86 | .82 | **.14** | **.14** | .89 | .83 | .79 |
+| with the ten corrected, next sheet | .87 | .83 | **.82** | .87 | .92 | .94 | **.92** | **.91** | .91 | .88 | .83 |
+| as released, same sheet | .08 | .10 | .75 | .08 | .07 | .05 | .86 | .01 | .04 | .11 | .17 |
+| with the ten corrected, same sheet | .09 | .13 | .10 | .10 | .05 | .04 | .04 | .05 | .03 | .10 | .16 |
+
+And the turns each winding lies on. A winding starts at another angle than a turn, so two turns in a row are right:
+
+| winding | as released | corrected |
+|---|---|---|
+| 40 | 37, 38, 39 | 37, 38 |
+| 41 | 38, 39, 40 | 38, 39 |
+| 42 | 38, 39, 40 | 39, 40 |
+| 43 | 39, 40, 41 | 40, 41 |
+| 44 | 40, 41, 42 | 41, 42 |
+| 45 | 41, 42, 43 | 42, 43 |
+| 46 | 41, 42, 43 | 43, 44 |
+| 47 | 43, 44, 45 | 44, 45 |
+| 48 | 45, 46 | 45, 46, 47 |
+| 49 | 46, 47 | 46, 47 |
+
+Turns with less than 3% of a winding are left out. The 3% of winding 48 on turn 47 are mostly the blue patch at its upper edge. Winding 49 has a smaller one at the same place. There either our surfaces or the turns change sheet. We have not looked at it in the scan.
+
+The unrolling has slips of its own, and its author says so. 12% to 17% of the corrected nodes do not count, because no turn is near enough or two are about equally near. The training data of its model are not published. If the released windings were among them, that would favour the released surfaces, not ours.
 
 ### The distance between windings
 

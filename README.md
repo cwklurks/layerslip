@@ -17,6 +17,7 @@ I built this because I'd seen discourse on Twitter about it, and I felt that thr
 | | before | after |
 |---|---:|---:|
 | **Ten released windings of PHerc0139.** Area where the next winding is on the next sheet, for the three worst pairs | 13%&nbsp;to&nbsp;19% | **83%&nbsp;to&nbsp;95%** |
+| **A separate unrolling of the scroll.** Share of the ten windings that lies on its own sheet | 64% | **95%** |
 | **The raw scan.** Suspicious stretches where the surface jumps to another layer | 40&nbsp;of&nbsp;43 | **4&nbsp;of&nbsp;43** |
 | **The writing.** How well the lines match across 63 repaired edges | .31 | **.48** |
 | **24 test traces.** Ink a public reader finds (average precision) | .402 | **.426** |
@@ -102,13 +103,25 @@ The other tool ran at its default settings on the same ten windings, without the
 
 **These three pairs had been reported before us.** nerln reported in August that 45 and 46 are nearly the same surface and that a sheet seems to be left out before 47 ([#1547](https://github.com/ScrollPrize/villa/issues/1547)). damsolanke added 41 and 42 there in October. EconLearn ([#3060](https://github.com/ScrollPrize/villa/issues/3060)) and mrluker ([#3076](https://github.com/ScrollPrize/villa/issues/3076)) measured it again in December, and ElaiWK, milkem223 and daskaersan found and checked places where 45 and 46 cross from one sheet to another.
 
-If you work on this scroll, also look at [AndreasHad04's unrolling](https://github.com/AndreasHad04/pherc139-unrolled) of December 23. It covers the whole scroll with 108 turns, ours only ten windings. We have not compared the two.
-
 Every winding was repaired on its own. Eight used the default start. For 41 and 46 we chose the start after seeing the count, because most of their released surface lies on the sheet of a neighbour.
 
 ![One place on winding 43 as released, after the other tool and after this repair, along the surface and in the slice of the scan](pictures/compare43.jpg)
 
 *Top: the papyrus along each surface. Bottom: the slice of the scan at the dashed line (z 6048). As released, the surface crosses an empty gap to another sheet. The other tool, made for local errors, leaves it there. The crack itself is real, and on the right it still shows as holes.*
+
+### Checked against a separate unrolling
+
+On December 23, AndreasHad04 published [an unrolling of the whole scroll](https://github.com/AndreasHad04/pherc139-unrolled) with 108 numbered turns. It was made without the released windings and without this tool, and it starts from another model than ours. So its numbers can tell which sheet a winding is on:
+
+![Ten windings coloured by sheet. As released, most cover parts of two or three sheets. Corrected, each lies on one sheet over 93 to 98 percent of the area.](pictures/sheets_0139.png)
+
+*A winding's own sheet is the one that lets the count go up by one from each winding to the next.*
+
+- **From each winding to the next sheet:** 59% of the area as released, 89% corrected (mean of the nine pairs from 40 to 49). For the three worst pairs it is 14% to 17% before and 82% to 92% after. The count above gives nearly the same.
+- **All ten windings gain.** One thing gets worse: 40 and 41 share a sheet over 13% of the area, before 10%.
+- **It is no ground truth.** Its author calls it a first pass with known jumps. We count only the 80% to 88% of the nodes where its number is clear. We do not know what its model was trained on.
+
+`check_turns.py` repeats this in about a minute, after a 1.2 GB download. If you work on this scroll, use that unrolling too: it covers all of it, ours only ten windings.
 
 ### Checks that do not use the prediction
 
@@ -136,7 +149,7 @@ The stretches were picked because they looked wrong, so this is no error rate. T
 
 ### The sheet between 46 and 47
 
-This sheet is not our find. When we published this page, others had already traced it: andreaenea0 ([Scroll Layers](https://github.com/andreaenea0/scroll-layers)), PokeOasisMMO (Interleaf, in [#3076](https://github.com/ScrollPrize/villa/issues/3076)), samvsnvsn ([skipped-sheets](https://github.com/samvsnvsn/skipped-sheets)), who also read it in both scans, and AndreasHad04 ([the whole scroll](https://github.com/AndreasHad04/pherc139-unrolled)). We only learned of their work afterwards. What we add is that the repair moves the released winding 46 onto this sheet once it is given one start point there. We have not compared our surface with theirs.
+This sheet is not our find. When we published this page, others had already traced it: andreaenea0 ([Scroll Layers](https://github.com/andreaenea0/scroll-layers)), PokeOasisMMO (Interleaf, in [#3076](https://github.com/ScrollPrize/villa/issues/3076)), samvsnvsn ([skipped-sheets](https://github.com/samvsnvsn/skipped-sheets)), who also read it in both scans, and AndreasHad04 ([the whole scroll](https://github.com/AndreasHad04/pherc139-unrolled)). We only learned of their work afterwards. What we add is that the repair moves the released winding 46 onto this sheet once it is given one start point there. AndreasHad04 places the sheet at the end of turn 43 and the start of turn 44. The corrected winding 46 lies on those two turns over 98% of the area we could count. We have not compared it with the other three.
 
 The reader finds the same marks in the 9.4 µm and in the 2.4 µm scan (correlation .85, and never above .30 with one page shifted). They do not match the ink published for the windings on either side:
 
@@ -182,6 +195,8 @@ https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0343/representations/
 Only the blocks around the surface are downloaded. A surface of 4 cm² takes about a minute, a whole winding of 40 cm² about 25 minutes.
 
 `python check_neighbours.py WINDING_1 WINDING_2 WINDING_3 --prediction URL --picture OUT.png` counts the sheets between each winding and the next one, as in the maps above, and gives the distance between them. In the container: `docker run --entrypoint python -v $PWD:/data layerslip check_neighbours.py …`. Where windings share a sheet or leave one out, start the repair of the wrong one on the right sheet with `--start`.
+
+`python check_turns.py UNROLLING WINDING_1 WINDING_2 …` is for PHerc0139 only. It compares windings with a clone of [AndreasHad04's unrolling](https://github.com/AndreasHad04/pherc139-unrolled).
 
 In crushed areas the rules against folds and contacts can hold a part back. `--cut` leaves out what is known to be more than 6 voxels from its sheet. Places without a measurement stay in, so `--cut` is no proof that the rest is right.
 
@@ -240,6 +255,7 @@ Several more tools for this problem came out in the same days as ours. We have n
 
 - Surface prediction m7: Vesuvius Challenge, Apache-2.0 (`scrollprize/surface_m7_nnunet`). Predictions, scans and published segments: Vesuvius Challenge open data, CC BY-NC 4.0.
 - Earlier reports on the windings of PHerc0139: nerln, damsolanke, EconLearn, mrluker, ElaiWK, milkem223 and daskaersan, in the [villa issues](https://github.com/ScrollPrize/villa/issues/3076).
+- Turn numbers for the check of PHerc0139: [AndreasHad04's unrolling](https://github.com/AndreasHad04/pherc139-unrolled), meshes CC BY-NC 4.0, `locate.py` MIT.
 - Reference surfaces: published segments of the Vesuvius Challenge, and for scroll 0343 [Erwin Nieuwlaar's spiral fit](https://github.com/Nieuwlaar/pherc343-first-letters).
 - Reference patches: [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k), MIT.
 - Official tracer used for the test surfaces: `ScrollPrize/villa`, MIT.
