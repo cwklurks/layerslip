@@ -118,7 +118,7 @@ On December 23, AndreasHad04 published [an unrolling of the whole scroll](https:
 *A winding's own sheet is the one that lets the count go up by one from each winding to the next.*
 
 - **From each winding to the next sheet:** 59% of the area as released, 89% corrected (mean of the nine pairs from 40 to 49). For the three worst pairs it is 14% to 17% before and 82% to 92% after. The count above gives nearly the same.
-- **All ten windings gain.** One thing gets worse: 40 and 41 share a sheet over 13% of the area, before 10%.
+- **All ten windings gain.** A little sharing is new: 40 and 41 lie on one sheet over 13% of the area, before 10%, and 46 and 47 over 5%, before 1%.
 - **It is no ground truth.** Its author calls it a first pass with known jumps. We count only the 80% to 88% of the nodes where its number is clear. We do not know what its model was trained on.
 
 `check_turns.py` repeats this in about a minute, after a 1.2 GB download. If you work on this scroll, use that unrolling too: it covers all of it, ours only ten windings.
